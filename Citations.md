@@ -1,5 +1,16 @@
 Citations are managed via Zotero, Better BibTex, [references.bib](https://github.com/cal-adapt/cal-adapt-guidance/blob/main/references.bib) and [citation-style.csl](https://github.com/cal-adapt/cal-adapt-guidance/blob/main/citation-style.csl). 
 
+## Inline citations 
+Once your references are added to Zotero and exported to references.bib, you can easily add inline citations using the following quarto syntax: 
+
+For example: 
+```
+This sentence needs a reference [@crawleyRethinking2015]. 
+This sentence needs several references [@crawleyRethinking2015; @crawleyShould2019; @bassFuture2020; @zengReview2025]. 
+```
+
+The reference list will auto-populate on the website! That’s all you have to do. 
+
 ## Permissions 
 
 **Currently, the only people with permissions to add references to Zotero are Nicole and Justine**. If you need citations in your page or blog on the website (and you are not Justine or Nicole), you will need assistance in setting up appropriate inline citations. This is also because a Zotero plugin (Better BixTex; see section below) is used to manage the output of the `references.bib` file that holds all the reference info for the website. It’s just a lot of admin to get someone up to speed with the moving pieces for adding references via Zotero, and easy to mess up, so we have restrictive permissions at the moment. 
