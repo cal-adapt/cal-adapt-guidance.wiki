@@ -11,6 +11,20 @@ This sentence needs several references [@crawleyRethinking2015; @crawleyShould20
 
 The reference list will auto-populate on the website! That’s all you have to do. 
 
+## Figure Captions
+
+Figures sourced from somewhere else (e.g. a photo or graphic pulled from a news article) should **not** use an inline `@citekey`. Instead, credit the source at the end of the caption in this format:
+
+```
+(source: [source name](source link))
+```
+
+For example:
+
+> This is the figure caption (source: [ABC10](https://www.abc10.com/article/weather/extreme-heat-to-grip-northern-california-with-no-relief-in-sight/103-e46ebbe1-253b-474a-99dc-d9bc1d0e3712))
+
+See [Figures](Figures) for how figure blocks and captions are structured.
+
 ## Permissions 
 
 **Currently, the only people with permissions to add references to Zotero are Nicole and Justine**. If you need citations in your page or blog on the website (and you are not Justine or Nicole), you will need assistance in setting up appropriate inline citations. This is also because a Zotero plugin (Better BixTex; see section below) is used to manage the output of the `references.bib` file that holds all the reference info for the website. It’s just a lot of admin to get someone up to speed with the moving pieces for adding references via Zotero, and easy to mess up, so we have restrictive permissions at the moment. 

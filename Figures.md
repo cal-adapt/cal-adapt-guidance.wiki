@@ -31,6 +31,10 @@ For a real `<iframe src="...">` embed (rather than `{{< include >}}`), put the s
 
 **Use iframes, not `{{< include >}}`, whenever more than one Panel/HoloViz figure appears on the same page.** Bundling multiple Panel figures via `{{< include >}}` causes JS conflicts between them. Watch page size too: large bundled Bokeh/Plotly HTML inlined via `{{< include >}}` can balloon a page past 20MB and stall the browser (this happened with `uncertainty/model_uncertainty.qmd`, previously 24MB, fixed by switching to iframes).
 
+## Crediting a source
+
+If a figure is sourced from somewhere else (e.g. a photo or graphic pulled from a news article), credit it at the end of the caption. See [Citations](Citations#figure-captions) for the format to use.
+
 ## Gotchas
 
 - **Only the first figure on a page** can safely use the `{#fig-...}` wrapper with `@fig-...` cross-references. Every figure after that with the same pattern triggers a Quarto "FloatRefTarget with no content" bug that double-escapes the iframe's HTML attributes and breaks its `src`. For the second figure onward: drop the `{#fig-...}` wrapper and caption manually ("Figure 2.", "Figure 3.", ...) instead of using a cross-reference.
