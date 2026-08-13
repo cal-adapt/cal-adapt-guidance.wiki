@@ -9,7 +9,7 @@ Declare `resources: - figures/html/` in the page's YAML frontmatter so Quarto co
 
 ## Standard figure block
 
-```
+````
 ::: {.content-visible when-format="html"}
 ```{=html}
 <div class="figure-container d-none d-md-block">
@@ -21,7 +21,7 @@ Declare `resources: - figures/html/` in the page's YAML frontmatter so Quarto co
 ::: {.content-visible when-format="pdf"}
 ![](figures/static/<filename>.png){fig-alt="..."}
 :::
-```
+````
 
 - `d-none d-md-block` on the interactive figure hides it below the `md` Bootstrap breakpoint (768px, matching the mobile breakpoint in `styles.css`), so phones don't get a cramped, JS-heavy interactive chart.
 - `d-md-none` on the mobile `<img>` shows it *only* below that breakpoint: the static PNG swaps in for phones.
