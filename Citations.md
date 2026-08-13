@@ -37,9 +37,8 @@ This does **not** apply to hand-written reference lists (e.g. the "Related Resou
 - Falls back to DOI-as-URL when no DOI-based link is available.
 - `et-al-min="21"`, `et-al-use-first="19"` — truncates to "et al." only for works with 21+ authors; first author is spelled out.
 
-### Note
-
-This is a customized/forked **Nature**-style CSL, not stock Nature — stock Nature truncates at ~5 authors and doesn't spell out journal names in full. It's **numeric**, not author-date (APA).
+> [!NOTE]
+> This is a customized/forked **Nature**-style CSL, not stock Nature — stock Nature truncates at ~5 authors and doesn't spell out journal names in full. It's **numeric**, not author-date (APA).
 
 ## Zotero AE Group Library
 
