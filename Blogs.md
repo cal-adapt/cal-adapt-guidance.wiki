@@ -27,13 +27,13 @@
 
 There are only two steps to creating a blog post. Once you’ve created the folder and index.qmd file, it will auto-populate into the blogs page, no extra steps required. Quarto auto-discovers new blog posts. 
 
-1. Create a new folder with the date and add an index.qmd file. 
+1. **Create a new folder with the date and add an `index.qmd` file** 
 - Folder name should be formatted YYYY-MM-DD, with a zero-padded day
 - Any images you want in the blog should go in the folder 
    - If you have both static and html figures, put them in separate `static/` and `html/` folder 
 <img width="555" height="438" alt="blog_posts_folder_screenshot" src="https://github.com/user-attachments/assets/936d1a35-8a50-46fe-b950-2672545675c6" />
 
-2. Format the Quarto file header 
+2. **Format the Quarto file header**
 
 ```
 ---
