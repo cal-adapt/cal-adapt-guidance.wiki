@@ -3,7 +3,7 @@
 
 There are only two steps to creating a blog post. Once you’ve created the folder and index.qmd file, it will auto-populate into the blogs page, no extra steps required. Quarto auto-discovers new blog posts. 
 
-1. Create a new folder with the date, add an index.qmd file. 
+1. Create a new folder with the date and add an index.qmd file. 
 - Folder name should be formatted YYYY-MM-DD, with a zero-padded day
 - Any images you want in the blog should go in the folder 
    - If you have both static and html figures, put them in separate `static/` and `html/` folder 
@@ -31,4 +31,5 @@ author:
 
 The description is used on the blog card for the blog landing page and the home page. It should be a summary of the blog, or something catchy to draw people in to read the blog. 
 
-<img width="389" height="359" alt="description_homepage" src="https://github.com/user-attachments/assets/65d5b274-9f59-493f-bf67-9d94f2f7734d" />
+<img width="374" height="257" alt="description_blog" src="https://github.com/user-attachments/assets/029538ca-7e9d-416c-9dc2-70ec1e72a757" />
+
