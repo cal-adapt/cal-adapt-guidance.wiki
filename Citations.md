@@ -21,7 +21,7 @@ Additionally, the permissions are restrictive because **Zotero lacks true versio
 
 `citation-style.csl` is registered globally in `_quarto.yml` (`csl: citation-style.csl`). It applies site-wide to any page using Quarto's native citation system (`@citekey` pulling from `references.bib`) with an auto-generated bibliography.
 
-This does **not** apply to hand-written reference lists (e.g. the "Related Resources" list on the co-production page).
+This does **not** apply to hand-written reference lists (e.g. the "Related Resources" list on the co-production page) — those are plain markdown, not generated from `references.bib`. See [Hand-written reference lists](#hand-written-reference-lists) below for the format to use there.
 
 ### Format
 
@@ -40,13 +40,40 @@ This does **not** apply to hand-written reference lists (e.g. the "Related Resou
 > [!NOTE]
 > This is a customized/forked **Nature**-style CSL, not stock Nature — stock Nature truncates at ~5 authors and doesn't spell out journal names in full. It's **numeric**, not author-date (APA).
 
+
+## How to Cite This Page
+
+Every page also gets an **auto-generated "how to cite this page" box** at the bottom (HTML) or as an appendix (PDF), independent of any `@citekey` references used in the page body. This is controlled in `_quarto.yml`:
+
+- `citation: true` is set under both `format: html` and `format: pdf`, plus `appendix-cite-as: display`. This is what turns the box on and renders it inline rather than as a link.
+- It uses the same `citation-style.csl`/Nature-style formatting as everything else.
+- On HTML pages, a copy-to-clipboard button is added via `assets/citation-copy.js`.
+- On PDF exports, `filters/pdf-citation.lua` handles rendering it correctly in LaTeX.
+- `site-url` (under `website:` in `_quarto.yml`) is what lets Quarto build a working page-specific URL for the citation.
+
+**To turn this off for a specific page** (e.g. the co-production page, which uses a hand-written reference list instead), set `citation: false` in that page's YAML frontmatter — this overrides the site-wide default just for that page.
+
+**To set the publisher and issued date shown in the citation box**, add this to the page's YAML frontmatter (used across most `scientific-guidance` pages):
+
+```yaml
+date-modified: &date-modified "2026-07-10"
+citation:
+  publisher: "Cal-Adapt"
+  issued: *date-modified
+```
+
+- `date-modified: &date-modified "..."` defines a YAML anchor (`&date-modified`) holding the page's last-modified date. This also drives the "Last updated" text shown elsewhere on the page.
+- `issued: *date-modified` is a YAML alias that reuses that same anchor value, so the citation's issued date always matches the displayed last-modified date without having to update it in two places.
+- `publisher: "Cal-Adapt"` sets the publisher field in the citation (otherwise it's left blank/inferred).
+- **This date doesn't auto-update**. Update `date-modified` by hand whenever you make a meaningful edit to the page.
+
 ## Zotero AE Group Library
 
 We have a Group Library for this website that is **organized by website page**. 
 
 The group library is here: <https://www.zotero.org/groups/6604908/cal_adapt_ae/library>
 
-<img width="367" height="394" alt="group_library_tree" src="https://github.com/user-attachments/assets/f9239d00-af89-4b73-8e62-0cd9cefe4c3f" />
+![group_library_tree](images/group_library_tree.png)
 
 
 #### Adding a new citation to Zotero
@@ -55,7 +82,7 @@ The group library is here: <https://www.zotero.org/groups/6604908/cal_adapt_ae/l
 
 If your reference has a DOI, you can add it automatically using Zotero's magic wand tool: paste the DOI into the box, and it will populate a new item in the library.
 
-<img width="570" height="122" alt="zotero_magic_wand" src="https://github.com/user-attachments/assets/24695986-f50f-4c12-9e54-dd0ddea5b697" />
+![zotero_magic_wand](images/zotero_magic_wand.png)
 
 The citation key will be auto-populated as well. 
 
@@ -65,22 +92,22 @@ If your reference does **not** have a DOI, you need to manually enter it.
 
 First, click the New Item button and select the item type.
 
-<img width="171" height="256" alt="zotero_manual_entry" src="https://github.com/user-attachments/assets/82e23c51-4008-49f9-8d4f-8ed53863f8a6" />
+![zotero_manual_entry](images/zotero_manual_entry.png)
 
 > [!NOTE]
 > On Nicole's version of Zotero, *web page* is not an option in this dropdown, but you can select it from the Item Type dropdown in the *info* sidebar once you have created the item.
 
 Then, fill out the info in the metadata about the reference in the info tab. 
 
-<img width="303" height="417" alt="zotero_info" src="https://github.com/user-attachments/assets/026f854f-3fff-4930-8667-dbe486f80ad8" />
+![zotero_info](images/zotero_info.png)
 
 If the author is a government organization, group/entity, company, etc., please make sure it is formatted as such: 
 
-<img width="519" height="55" alt="zotero_entity_author" src="https://github.com/user-attachments/assets/2b83245f-8271-41d8-9140-eb66f5be253f" />
+![zotero_entity_author](images/zotero_entity_author.png)
 
 If the author is a **person** (i.e. a human with a first and last name), it should be formatted slightly differently. 
 
-<img width="317" height="96" alt="zotero_person_author" src="https://github.com/user-attachments/assets/728aafe2-8139-4b22-a028-0a6b7c0a37c5" />
+![zotero_person_author](images/zotero_person_author.png)
 
 This ensures that the author name(s) is formatted correctly on the website (i.e. “Cal Adapt” versus “Adapt, Cal”) 
 
@@ -94,7 +121,7 @@ For example, for a webpage published by SalsaVida in 2026 on salsa dancing, you 
 
 If you have it set up correctly in Zotero, it will auto-export the `references.bib` file to the appropriate location on your local machine— your local clone of the repo. 
 
-<img width="1046" height="302" alt="better_bibtex" src="https://github.com/user-attachments/assets/d0c918ba-f22c-4708-a8c3-9c8c62bc5aba" />
+![better_bibtex](images/better_bibtex.png)
 
 #### Duplicate items 
 Please avoid having duplicate references with different keys. You can merge duplicate references easily in Zotero in the *Duplicate Items* tab in the Group Library. 
