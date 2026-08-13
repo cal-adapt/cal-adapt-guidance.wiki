@@ -21,7 +21,7 @@ Additionally, the permissions are restrictive because **Zotero lacks true versio
 
 `citation-style.csl` is registered globally in `_quarto.yml` (`csl: citation-style.csl`). It applies site-wide to any page using Quarto's native citation system (`@citekey` pulling from `references.bib`) with an auto-generated bibliography.
 
-This does **not** apply to hand-written reference lists (e.g. the "Related Resources" list on the co-production page) — those are plain markdown, not generated from `references.bib`. See [Hand-written reference lists](#hand-written-reference-lists) below for the format to use there.
+This does **not** apply to hand-written reference lists (e.g. the "Related Resources" list on the co-production page), which are plain markdown, not generated from `references.bib`. See [Hand-written reference lists](#hand-written-reference-lists) below for the format to use there.
 
 ### Format
 
@@ -35,10 +35,10 @@ This does **not** apply to hand-written reference lists (e.g. the "Related Resou
 - Book chapters / conference papers:
   `Author (Year). Title. In Editor (Ed.), *Container Title* (pages). Publisher.`
 - Falls back to DOI-as-URL when no DOI-based link is available.
-- `et-al-min="21"`, `et-al-use-first="19"` — truncates to "et al." only for works with 21+ authors; first author is spelled out.
+- `et-al-min="21"`, `et-al-use-first="19"`: truncates to "et al." only for works with 21+ authors; first author is spelled out.
 
 > [!NOTE]
-> This is a customized/forked **Nature**-style CSL, not stock Nature — stock Nature truncates at ~5 authors and doesn't spell out journal names in full. It's **numeric**, not author-date (APA).
+> This is a customized/forked **Nature**-style CSL, not stock Nature. Stock Nature truncates at ~5 authors and doesn't spell out journal names in full. It's **numeric**, not author-date (APA).
 
 
 ## How to Cite This Page
@@ -51,7 +51,7 @@ Every page also gets an **auto-generated "how to cite this page" box** at the bo
 - On PDF exports, `filters/pdf-citation.lua` handles rendering it correctly in LaTeX.
 - `site-url` (under `website:` in `_quarto.yml`) is what lets Quarto build a working page-specific URL for the citation.
 
-**To turn this off for a specific page** (e.g. the co-production page, which uses a hand-written reference list instead), set `citation: false` in that page's YAML frontmatter — this overrides the site-wide default just for that page.
+**To turn this off for a specific page** (e.g. the co-production page, which uses a hand-written reference list instead), set `citation: false` in that page's YAML frontmatter. This overrides the site-wide default just for that page.
 
 **To set the publisher and issued date shown in the citation box**, add this to the page's YAML frontmatter (used across most `scientific-guidance` pages):
 
