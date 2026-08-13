@@ -1,4 +1,4 @@
-The site is built with Quarto and deployed via two separate GitHub Actions pipelines that serve different purposes — plus a weekly link-checker.
+The site is built with Quarto and deployed via two separate GitHub Actions pipelines that serve different purposes. Additionally, there is a weekly link-checker.
 
 ## Production: GitHub Pages
 
