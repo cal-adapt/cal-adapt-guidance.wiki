@@ -46,4 +46,4 @@ For blog posts specifically, see [Blogs](Blogs): there's a bit more process (dra
 - [Glossary](Glossary): `glossary-data.json`, the pre-render generation script, and how the hover-tooltip mechanism works.
 - [Deployment](Deployment): GitHub Pages (prod) vs. Netlify (PR previews), custom domain setup, the weekly link checker.
 - [Blogs](Blogs): how to write and publish a blog post, including the development/review process.
-- [Style Guide](Style Guide): voice and tone standards, content formatting, callout box conventions, and page-specific rules for Announcements, the Reference Library, and the Media page.
+- [Style Guide](https://github.com/cal-adapt/cal-adapt-guidance/wiki/Style-Guide): voice and tone standards, content formatting, callout box conventions, and page-specific rules for Announcements, the Reference Library, and the Media page.
