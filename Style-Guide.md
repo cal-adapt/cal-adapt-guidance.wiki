@@ -43,27 +43,57 @@ More information can be found in the [GitHub repo WIKI Figures page](https://git
 - Other pages that need disclaimer context will have it as needed in the context of that page, or can link to the “Our Project” page
 
 ## Callout Boxes
+Implemented in the `cal-adapt-guidance` repo (Quarto site, deployed to analytics.cal-adapt.org). See it live on the [Guiding Principles pages](https://analytics.cal-adapt.org/scientific-guidance/guiding-principles/).
+
 - Blue box (non-collapsible)
   - Purpose: Key takeaway, definition, “good to know”
   - Always fully visible, used when content is short enough that hiding it would cost the reader something
-  - Component: `src/components/common/content/Callout.tsx` (registered as `Callout` in `mdx-components.tsx`, so it's usable directly in any guidance `page.mdx`)
+  - Implementation: Quarto's native `callout-note` fenced div — no custom component needed
 
-```mdx
-<Callout title="Plain language example">
-
-If a specific location has a historical 99th percentile maximum temperature of
-97 °F, this represents an "extreme heat" day in the historical period...
-
-</Callout>
+```markdown
+::: {.callout-note title="Note"}
+For convenience, the citation format can be found at the bottom of the
+Zenodo page and copied directly.
+:::
 ```
-Renders as an icon + title band above a body area, styled via `Callout.module.scss`. See it in use in `src/app/dashboard/extreme-heat-days/guidance/page.mdx` and `src/app/dashboard/renewables-visualizer/guidance/page.mdx`.
+Example: `general-resources/how-to-cite.qmd`. (Quarto also supports `callout-tip`, `callout-warning`, `callout-important`, `callout-caution` as related but differently-colored variants — `callout-note` is the one used for the standard blue box.)
 
 - Orange box (collapsible)
   - Purpose: Supplementary detail, technical aside, expandable FAQ
   - Collapsed by default, expandable on click 
-  - **Status: not yet implemented.** No collapsible/orange callout component exists in the codebase as of 2026-08-24 — only the blue variant above has been built. Needs to be built (likely an MUI `Accordion` following the existing blue `Callout` pattern) before this variant can be used on any guidance page.
+  - Implementation: custom HTML `<details>`/`<summary>`, styled via the `.orange-collapsable-box` class in `styles.css`
 
-[code snippet here — pending implementation]
+```html
+<details id="box-1" class="orange-collapsable-box">
+<summary class="box-title">Box 1: Choosing Variables and/or Metrics</summary>
+
+Users need to make choices about which metrics (and underlying variables)
+are appropriate for answering questions at different stages of the process...
+
+</details>
+```
+Example: `scientific-guidance/guiding-principles/principle1.qmd`.
+
+```css
+.orange-collapsable-box {
+  background-color: var(--bs-primary-light); /* #fbecda */
+  border: 1px solid rgba(var(--bs-primary-rgb), 0.35); /* #f79226 */
+}
+.orange-collapsable-box > summary {
+  cursor: pointer;
+}
+```
+
+- Grey box (collapsible) — *in production use but not yet documented above; adding here for completeness*
+  - Purpose: "Important Considerations" — background, rationale, and do's/don'ts following each Guiding Principle
+  - Same collapsible pattern as the orange box, styled via `.grey-collapsable-box`
+
+```html
+<details class="grey-collapsable-box">
+<summary class="box-title">Important Considerations</summary>
+...
+</details>
+```
 
 # Announcements
 - Lives on the Blog page
