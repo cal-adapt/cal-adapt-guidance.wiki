@@ -84,7 +84,7 @@ Example: `scientific-guidance/guiding-principles/principle1.qmd`.
 }
 ```
 
-- Grey box (collapsible) — *in production use but not yet documented above; adding here for completeness*
+- Grey box (collapsible)
   - Purpose: "Important Considerations" — background, rationale, and do's/don'ts following each Guiding Principle
   - Same collapsible pattern as the orange box, styled via `.grey-collapsable-box`
 
