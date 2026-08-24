@@ -46,14 +46,24 @@ More information can be found in the [GitHub repo WIKI Figures page](https://git
 - Blue box (non-collapsible)
   - Purpose: Key takeaway, definition, “good to know”
   - Always fully visible, used when content is short enough that hiding it would cost the reader something
+  - Component: `src/components/common/content/Callout.tsx` (registered as `Callout` in `mdx-components.tsx`, so it's usable directly in any guidance `page.mdx`)
 
-[code snippet here]
+```mdx
+<Callout title="Plain language example">
+
+If a specific location has a historical 99th percentile maximum temperature of
+97 °F, this represents an "extreme heat" day in the historical period...
+
+</Callout>
+```
+Renders as an icon + title band above a body area, styled via `Callout.module.scss`. See it in use in `src/app/dashboard/extreme-heat-days/guidance/page.mdx` and `src/app/dashboard/renewables-visualizer/guidance/page.mdx`.
 
 - Orange box (collapsible)
   - Purpose: Supplementary detail, technical aside, expandable FAQ
   - Collapsed by default, expandable on click 
+  - **Status: not yet implemented.** No collapsible/orange callout component exists in the codebase as of 2026-08-24 — only the blue variant above has been built. Needs to be built (likely an MUI `Accordion` following the existing blue `Callout` pattern) before this variant can be used on any guidance page.
 
-[code snippet here]
+[code snippet here — pending implementation]
 
 # Announcements
 - Lives on the Blog page
